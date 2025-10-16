@@ -1,0 +1,6 @@
+[env]
+AOC_SESSION_COOKIE = { value = "{{ exec(command=\"op read 'op://Private/Advent of Code/Session Cookie'\") | trim }}", tools = true }
+
+[tools]
+1password = "latest"
+rust = "latest"
