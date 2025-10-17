@@ -5,6 +5,7 @@ use crate::utils::timing::timed_execution;
 pub mod p2023_01;
 pub mod p2023_02;
 pub mod p2023_03;
+pub mod p2023_04;
 
 pub struct AdventCalendar {
     year: u16,
@@ -55,6 +56,7 @@ pub fn get_calendars() -> HashMap<u16, AdventCalendar> {
         (1, Box::new(crate::puzzles::p2023_01::Year2023Puzzle01 {})),
         (2, Box::new(crate::puzzles::p2023_02::Year2023Puzzle02 {})),
         (3, Box::new(crate::puzzles::p2023_03::Year2023Puzzle03 {})),
+        (4, Box::new(crate::puzzles::p2023_04::Year2023Puzzle04 {})),
     ];
 
     calendars.insert(
