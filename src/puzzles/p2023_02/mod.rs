@@ -4,8 +4,8 @@ use crate::utils::files::read_lines;
 pub struct Year2023Puzzle02 {}
 
 impl Solveable for Year2023Puzzle02 {
-    fn solve(&self) -> i32 {
-        let mut result: i32 = 0;
+    fn solve(&self) -> i64 {
+        let mut result: i64 = 0;
 
         if let Ok(lines) = read_lines("src/puzzles/p2023_02/input.txt") {
             for line in lines.map_while(Result::ok) {
@@ -17,7 +17,7 @@ impl Solveable for Year2023Puzzle02 {
                 for revealed in line_split[1].trim().split(";") {
                     for color_revealed in revealed.trim().split(",") {
                         let color_revealed_split = Vec::from_iter(color_revealed.trim().split(" "));
-                        let amt = color_revealed_split[0].trim().parse::<i32>().unwrap();
+                        let amt = color_revealed_split[0].trim().parse::<i64>().unwrap();
 
                         match color_revealed_split[1].trim() {
                             "red" => {

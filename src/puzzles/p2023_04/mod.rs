@@ -8,7 +8,7 @@ use crate::utils::files::read_lines;
 pub struct Year2023Puzzle04 {}
 
 impl Solveable for Year2023Puzzle04 {
-    fn solve(&self) -> i32 {
+    fn solve(&self) -> i64 {
         let mut result = 0;
         if let Ok(lines) = read_lines("src/puzzles/p2023_04/input.txt") {
             // result = self.part_1(lines);
@@ -20,7 +20,7 @@ impl Solveable for Year2023Puzzle04 {
 }
 
 impl Year2023Puzzle04 {
-    fn part_2(&self, lines: Lines<BufReader<File>>) -> i32 {
+    fn part_2(&self, lines: Lines<BufReader<File>>) -> i64 {
         let mut total_scratchcards = 0;
         let mut queue = VecDeque::new();
 
@@ -55,16 +55,16 @@ impl Year2023Puzzle04 {
         total_scratchcards
     }
 
-    fn part_1(&self, lines: Lines<BufReader<File>>) -> i32 {
+    fn part_1(&self, lines: Lines<BufReader<File>>) -> i64 {
         let mut total_points = 0;
 
         for line in lines.map_while(Result::ok) {
             let mut number_matches = 0;
-            let mut card_points: i32 = 0;
+            let mut card_points: i64 = 0;
             let (winning_nums, cards_nums) = self.parse_line(&line);
             for winning_num in winning_nums {
                 if cards_nums.contains(&winning_num) {
-                    card_points = i32::from(2).pow(number_matches);
+                    card_points = i64::from(2).pow(number_matches);
                     number_matches += 1;
                 }
             }
@@ -75,7 +75,7 @@ impl Year2023Puzzle04 {
         total_points
     }
 
-    fn parse_line(&self, line: &String) -> (Vec<i32>, HashSet<i32>) {
+    fn parse_line(&self, line: &String) -> (Vec<i64>, HashSet<i64>) {
         let card_removed = line.trim().split(":").last().unwrap().trim();
         let mut split_lists = card_removed.split("|");
         let winning_nums_str = split_lists.next().unwrap().trim();
@@ -85,13 +85,13 @@ impl Year2023Puzzle04 {
                 winning_nums_str
                     .split_whitespace()
                     .map(|s| s.parse().unwrap())
-                    .collect::<Vec<i32>>(),
+                    .collect::<Vec<i64>>(),
             ),
             HashSet::from_iter(
                 card_nums_str
                     .split_whitespace()
                     .map(|s| s.parse().unwrap())
-                    .collect::<HashSet<i32>>(),
+                    .collect::<HashSet<i64>>(),
             ),
         )
     }

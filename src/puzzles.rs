@@ -6,6 +6,7 @@ pub mod p2023_01;
 pub mod p2023_02;
 pub mod p2023_03;
 pub mod p2023_04;
+pub mod p2023_05;
 
 pub struct AdventCalendar {
     year: u16,
@@ -13,16 +14,16 @@ pub struct AdventCalendar {
 }
 
 pub trait SolveableCollection {
-    fn solve(&self, puzzle_num: u8) -> i32;
+    fn solve(&self, puzzle_num: u8) -> i64;
     fn solve_all(&self);
 }
 
 pub trait Solveable {
-    fn solve(&self) -> i32;
+    fn solve(&self) -> i64;
 }
 
 impl SolveableCollection for AdventCalendar {
-    fn solve(&self, puzzle_num: u8) -> i32 {
+    fn solve(&self, puzzle_num: u8) -> i64 {
         let (answer, milliseconds) = timed_execution(|| {
             self.puzzles
                 .get(&puzzle_num)
@@ -57,6 +58,7 @@ pub fn get_calendars() -> HashMap<u16, AdventCalendar> {
         (2, Box::new(crate::puzzles::p2023_02::Year2023Puzzle02 {})),
         (3, Box::new(crate::puzzles::p2023_03::Year2023Puzzle03 {})),
         (4, Box::new(crate::puzzles::p2023_04::Year2023Puzzle04 {})),
+        (5, Box::new(crate::puzzles::p2023_05::Year2023Puzzle05 {})),
     ];
 
     calendars.insert(
@@ -72,13 +74,13 @@ pub fn get_calendars() -> HashMap<u16, AdventCalendar> {
     calendars
 }
 
-pub fn solve(calendar_year: &u16, puzzle_num: &Option<u8>) -> Option<i32> {
+pub fn solve(calendar_year: &u16, puzzle_num: &Option<u8>) -> Option<i64> {
     let calendars = get_calendars();
     let calendar = calendars
         .get(calendar_year)
         .expect(format!("No advent calendar found for year [{}]", calendar_year).as_str());
 
-    let mut answer: Option<i32> = Option::None;
+    let mut answer: Option<i64> = Option::None;
     if puzzle_num.is_some() {
         let actual = calendar.solve(puzzle_num.unwrap());
         answer = Option::Some(actual);
@@ -104,25 +106,41 @@ pub fn init_puzzle(calendar_year: &u16, puzzle_num: &u8) -> String {
         fs::write(
             &puzzle_module_file_str,
             format!(
-                "use crate::puzzles::Solveable;
+                "use std::fs::File;
+use std::io::{{BufReader, Lines}};
+
+use crate::puzzles::Solveable;
 use crate::utils::files::read_lines;
 
 pub struct Year{0}Puzzle{1:0>2} {{}}
 
-    impl Solveable for Year{0}Puzzle{1:0>2} {{
-        fn solve(&self) -> i32 {{
-            if let Ok(lines) = read_lines(\"src/puzzles/p{0}_{1:0>2}/input.txt\") {{
-                println!(\"Calendar [{0}] Puzzle[{1:0>2}] - Solution template needs to be replaced.\");
-            }}
-
-            0
+impl Solveable for Year{0}Puzzle{1:0>2} {{
+    fn solve(&self) -> i64 {{
+        let mut result = 0;
+        if let Ok(lines) = read_lines(\"src/puzzles/p{0}_{1:0>2}/input.txt\") {{
+            result = self.part_1(lines);
         }}
+
+        result
     }}
+}}
+
+impl Year2023Puzzle05 {{
+    fn part_1(&self, lines: Lines<BufReader<File>>) -> i64 {{
+        0
+    }}
+}}
 ",
                 calendar_year, puzzle_num
             ),
         )
-        .expect(format!("Unable to create puzzle module file [{}]", &puzzle_module_file_str).as_str());
+        .expect(
+            format!(
+                "Unable to create puzzle module file [{}]",
+                &puzzle_module_file_str
+            )
+            .as_str(),
+        );
 
         println!(
             "New puzzle was created: {0}

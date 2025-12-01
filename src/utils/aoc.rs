@@ -60,9 +60,9 @@ pub fn get_input(client: &Client, calendar_year: &u16, puzzle_num: &u8) -> Strin
     )
 }
 
-pub fn answer(client: &Client, calendar_year: &u16, puzzle_num: &u8, part: u8, answer: i32) {
+pub fn answer(client: &Client, calendar_year: &u16, puzzle_num: &u8, part: u8, answer: i64) {
     let mut params = HashMap::new();
-    params.insert("level", part as i32);
+    params.insert("level", part as i64);
     params.insert("answer", answer);
 
     let resp = client

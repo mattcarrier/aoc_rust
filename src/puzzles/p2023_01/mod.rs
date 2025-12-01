@@ -76,7 +76,7 @@ fn find_all_digits(line: &str, all_worded_digits: &[WordedDigit; 9]) -> Vec<Stri
 pub struct Year2023Puzzle01 {}
 
 impl Solveable for Year2023Puzzle01 {
-    fn solve(&self) -> i32 {
+    fn solve(&self) -> i64 {
         let mut calibration_values_sum = 0;
         if let Ok(lines) = read_lines("src/puzzles/p2023_01/input.txt") {
             let all_worded_digits = [ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, NINE];
@@ -85,7 +85,7 @@ impl Solveable for Year2023Puzzle01 {
                 let first_digit = digits.first().expect("No digits were found in {line}");
                 let last_digit = digits.last().expect("No digits were found in {line}");
                 let calibration_value =
-                    format!("{first_digit}{last_digit}").parse::<i32>().unwrap();
+                    format!("{first_digit}{last_digit}").parse::<i64>().unwrap();
                 calibration_values_sum += calibration_value;
             }
         }

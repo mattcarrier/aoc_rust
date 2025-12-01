@@ -10,7 +10,7 @@ use crate::utils::files::read_lines;
 pub struct Year2023Puzzle03 {}
 
 impl Solveable for Year2023Puzzle03 {
-    fn solve(&self) -> i32 {
+    fn solve(&self) -> i64 {
         let mut result = 0;
         if let Ok(lines) = read_lines("src/puzzles/p2023_03/input.txt") {
             let (possible_parts_by_point, symbols) = self.read_grid(lines);
@@ -32,7 +32,7 @@ struct Point {
 struct EnginePart {
     starting_point: Point,
     length: usize,
-    number: i32,
+    number: i64,
 }
 
 impl Ord for EnginePart {
@@ -78,7 +78,7 @@ impl EnginePartBuilder {
             number: self
                 .working_str
                 .parse()
-                .expect(format!("Unable to parse {} into i32", self.working_str).as_str()),
+                .expect(format!("Unable to parse {} into i64", self.working_str).as_str()),
         }
     }
 }
@@ -160,8 +160,8 @@ impl Year2023Puzzle03 {
         &self,
         possible_parts_by_point: HashMap<Point, EnginePart>,
         symbols: Vec<(Point, char)>,
-    ) -> Vec<i32> {
-        let mut gear_ratios: Vec<i32> = Vec::new();
+    ) -> Vec<i64> {
+        let mut gear_ratios: Vec<i64> = Vec::new();
         for (symbol_point, symbol) in symbols {
             if symbol != '*' {
                 continue;
@@ -194,7 +194,7 @@ impl Year2023Puzzle03 {
         &self,
         possible_parts_by_point: HashMap<Point, EnginePart>,
         symbols: Vec<(Point, char)>,
-    ) -> i32 {
+    ) -> i64 {
         self.find_parts(possible_parts_by_point, symbols)
             .iter()
             .map(|part| part.number)
@@ -205,7 +205,7 @@ impl Year2023Puzzle03 {
         &self,
         possible_parts_by_point: HashMap<Point, EnginePart>,
         symbols: Vec<(Point, char)>,
-    ) -> i32 {
+    ) -> i64 {
         self.find_gear_ratios(possible_parts_by_point, symbols)
             .into_iter()
             .sum()
